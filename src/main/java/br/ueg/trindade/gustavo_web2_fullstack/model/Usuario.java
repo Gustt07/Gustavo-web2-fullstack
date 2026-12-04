@@ -1,7 +1,7 @@
 package br.ueg.trindade.gustavo_web2_fullstack.model;
 
 import jakarta.persistence.*;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @Entity
 public class Usuario {
@@ -11,9 +11,12 @@ public class Usuario {
     private String nome;
     private String username;
 
-    @JsonIgnore
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String senha;
     private String email;
+
+    @Enumerated(EnumType.STRING)
+    private PerfilUsuario perfil;
 
     public Usuario() {
     }
@@ -32,4 +35,7 @@ public class Usuario {
 
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
+
+    public PerfilUsuario getPerfil() { return perfil; }
+    public void setPerfil(PerfilUsuario perfil) { this.perfil = perfil; }
 }

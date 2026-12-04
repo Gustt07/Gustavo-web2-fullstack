@@ -3,4 +3,5 @@ export interface Usuario {
   nome: string;
   username: string;
   email: string;
+  perfil: 'DONO' | 'ADMIN' | 'ALUNO';
 }

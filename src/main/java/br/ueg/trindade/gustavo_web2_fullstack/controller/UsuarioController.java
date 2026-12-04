@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import br.ueg.trindade.gustavo_web2_fullstack.model.Usuario;
+import br.ueg.trindade.gustavo_web2_fullstack.model.PerfilUsuario;
 import br.ueg.trindade.gustavo_web2_fullstack.service.UsuarioService;
 
 @RestController
@@ -44,8 +45,16 @@ public class UsuarioController {
         return usuarioService.atualizar(id, usuarioAtualizado);
     }
 
+    @PutMapping("/{id}/perfil")
+    public Usuario alterarPerfil(@PathVariable Long id, @RequestBody PerfilRequest request) {
+        return usuarioService.alterarPerfil(id, request.perfil());
+    }
+
     @DeleteMapping("/{id}")
     public void deleteUsuario(@PathVariable Long id) {
         usuarioService.excluir(id);
+    }
+
+    public record PerfilRequest(PerfilUsuario perfil) {
     }
 }

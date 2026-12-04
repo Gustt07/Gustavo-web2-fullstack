@@ -36,6 +36,7 @@ build/
 *.mv.db
 *.trace.db
 database.db*
+/uploads/
 src/main/frontend/node_modules/
 src/main/frontend/dist/
 

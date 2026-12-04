@@ -24,7 +24,7 @@ function UsuariosPage() {
   }
 
   return (
-    <section>
+    <section className="panel page-panel">
       <h2>Usuários</h2>
 
       <UsuarioForm
